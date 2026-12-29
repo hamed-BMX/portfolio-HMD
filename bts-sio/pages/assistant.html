@@ -1,0 +1,63 @@
+<svg aria-hidden="true" width="0" height="0" class="symboles">
+  <symbol id="bot12" viewBox="0 0 52 52">
+    <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M26 8v7M5 26v9m42-9v9" />
+      <rect x="10" y="15" width="32" height="27" rx="10" fill="#072050" />
+    </g>
+    <circle cx="26" cy="7" r="3.5" fill="#5bffdc" />
+    <g class="eyes12" fill="#86ffed">
+      <rect x="17" y="24" width="5" height="8" rx="2.5" />
+      <rect x="30" y="24" width="5" height="8" rx="2.5" />
+    </g>
+  </symbol>
+</svg>
+<button
+  type="button"
+  id="chat-toggle"
+  aria-label="Ouvrir l’assistant du portfolio"
+  aria-haspopup="dialog"
+  aria-controls="chat-box"
+  aria-expanded="false"
+>
+  <svg aria-hidden="true"><use href="#bot12" /></svg>
+  <span>Assistant</span>
+</button>
+<dialog id="chat-box" aria-labelledby="name12">
+  <header>
+    <svg class="botmark12" aria-hidden="true"><use href="#bot12" /></svg>
+    <div>
+      <h2 id="name12">Assistant de Hamed</h2>
+      <small>Guide local du portfolio</small>
+    </div>
+    <button id="restart12" aria-label="Recommencer la conversation" title="Recommencer">
+      <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></svg>
+    </button>
+    <button id="chat-close" aria-label="Fermer l’assistant" title="Fermer">
+      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
+  </header>
+  <div
+    id="chat-msgs"
+    tabindex="0"
+    role="log"
+    aria-label="Conversation"
+    aria-live="polite"
+    aria-relevant="additions"
+  ></div>
+  <form id="talk12">
+    <div>
+      <input
+        id="chat-input"
+        aria-label="Question sur Hamed ou ses projets"
+        placeholder="Pose une question…"
+        maxlength="400"
+        autocomplete="off"
+        type="text"
+      />
+      <button id="chat-send" aria-label="Envoyer" disabled>
+        <svg viewBox="0 0 24 24"><path d="m3 3 19 9-19 9 4-9zM7 12h14" /></svg>
+      </button>
+    </div>
+    <small>Les messages restent dans cet onglet jusqu’au rechargement.</small>
+  </form>
+</dialog>

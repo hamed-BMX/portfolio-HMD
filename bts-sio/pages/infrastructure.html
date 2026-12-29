@@ -1,0 +1,110 @@
+<!-- INFRASTRUCTURE -->
+<section id="infra" class="section">
+  <div class="s-header reveal">
+    <span class="s-num">07</span>
+    <h2 class="s-title">Infrastructure réseau</h2>
+    <div class="s-line"></div>
+  </div>
+  <div id="lab">
+    <div class="labMenu">
+      <div class="labTabs" id="sites10">
+        <button data-view="overview">Vue complète</button>
+        <button data-view="farm">Ferme Proxmox</button>
+        <button data-view="room">Salle C207</button>
+      </div>
+      <button id="enlarge10">⛶ Agrandir</button>
+    </div>
+    <div class="labBar">
+      <div id="zones10" class="labTabs">
+        <button data-zone="all">Toute la ferme</button>
+        <button data-zone="dmz">DMZ</button>
+        <button data-zone="lan">LAN</button>
+        <button data-zone="ext">EXT</button>
+      </div>
+      <div class="labTabs">
+        <select aria-label="Filtrer par état" id="state10">
+          <option value="">Tous les états</option>
+          <option value="ok">En place</option>
+          <option value="wip">En cours</option>
+          <option value="plan">Prévus</option>
+          <option value="test">Exemples</option>
+        </select>
+        <button id="sim10">▶ Animer un trajet</button>
+      </div>
+    </div>
+    <div class="netStatus">
+      <span id="hint10" aria-live="polite"></span>
+      <span class="labTabs">
+        <button id="minus10" aria-label="Réduire le zoom">−</button>
+        <button id="fit10" title="Ajuster à la largeur">Ajuster</button>
+        <button id="plus10" aria-label="Augmenter le zoom">+</button>
+      </span>
+    </div>
+    <div class="grid10">
+      <div id="viewport10" tabindex="0" aria-label="Schéma interactif, défilement horizontal possible">
+        <svg id="map10" role="group" aria-label="Liaisons des équipements"></svg>
+      </div>
+      <aside id="facts10" hidden></aside>
+    </div>
+    <div class="labLegend">
+      <span>En place</span>
+      <span>En cours</span>
+      <span>Prévu</span>
+      <span>Exemple du guide</span>
+      <span>À confirmer</span>
+      <span>Pointillés · liaison prévue ou indicative</span>
+    </div>
+    <div id="guide11">
+      <b>Lecture du schéma</b>
+      · Les flèches orange indiquent la répartition prévue entre HAProxy et les trois Dolibarr. Chaque VM est
+      câblée au switch de sa zone. La liaison RJ45 entre les salles est représentée à titre physique, sans
+      supposer de routage entre les deux réseaux rouges.
+    </div>
+    <div id="readout10"></div>
+    <details id="compare11">
+      <summary>Comparer les IP du schéma et de la ferme</summary>
+      <p>
+        Le dessin de référence utilise la série 205. Les consoles de cette ferme montrent la série 109. Les
+        valeurs du dessin sont conservées ici pour comparaison. Les sous-réseaux et les adresses hôtes ne sont
+        pas interchangeables.
+      </p>
+      <div id="rows11"></div>
+    </details>
+    <div id="patch10"></div>
+    <details id="inventory10">
+      <summary>
+        Inventaire et adresses IP
+        <span id="amount10"></span>
+      </summary>
+      <input
+        type="search"
+        aria-label="Rechercher une machine, une IP ou un ID"
+        placeholder="Nom, IP, technologie ou ID Proxmox…"
+        id="query10"
+      />
+      <div id="results10"></div>
+    </details>
+    <div class="labBar">
+      <small id="ipStatus" role="status"></small>
+      <button id="saveNet">↓ Télécharger avec mes IP et captures</button>
+    </div>
+  </div>
+  <dialog id="editNet" aria-labelledby="netTitle">
+    <form id="netForm">
+      <div class="labMenu">
+        <strong id="netZone"></strong>
+        <button type="button" aria-label="Fermer" id="close10">×</button>
+      </div>
+      <h3 id="netTitle"></h3>
+      <div id="netFacts"></div>
+      <p id="netDesc"></p>
+      <div id="netLinks"></div>
+      <div id="netFields"></div>
+      <p role="alert" id="netError"></p>
+      <div class="labBar">
+        <button type="button" id="cancel10">Fermer</button>
+        <button id="accept10">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+</section>

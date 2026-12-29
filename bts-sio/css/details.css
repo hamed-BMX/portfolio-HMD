@@ -1,0 +1,34 @@
+.feu-rouge {
+  background: #f87171;
+}
+.feu-orange {
+  background: #f59e0b;
+}
+.feu-vert {
+  background: #22d3a0;
+}
+.mot-cle {
+  color: var(--text);
+  font-weight: 500;
+}
+.icone-excel {
+  color: #0a7a52;
+}
+.col-projet {
+  width: 34%;
+}
+.col-date {
+  width: 10%;
+}
+.col-competence {
+  width: 9.3%;
+}
+.alignement-droite {
+  text-align: right;
+}
+.alignement-gauche {
+  text-align: left;
+}
+.symboles {
+  position: absolute;
+}
